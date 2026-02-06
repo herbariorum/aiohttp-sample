@@ -1,0 +1,46 @@
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a class="navbar-item" href="/">
+      <svg width="140" height="140" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg"> <!-- Círculo de fundo (levemente mais claro que o texto) --> <circle cx="70" cy="70" r="60" fill="#0F172A" /> <!-- Borda em verde --> <circle cx="70" cy="70" r="60" fill="none" stroke="#22C55E" stroke-width="4" /> <!-- Letra E --> <text x="40" y="78" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="40" fill="#22C55E" font-weight="700"> E </text> <!-- Letra G --> <text x="75" y="78" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="40" fill="#22C55E" font-weight="700"> G </text> </svg>
+    </a>
+
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbaMenu">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+
+  <div id="navbaMenu" class="navbar-menu">
+    <div class="navbar-start">
+      <a class="navbar-item" href="/">
+        Home
+      </a>
+
+      <a class="navbar-item" href="/products">
+        Products
+      </a>
+    </div>
+
+    <div class="navbar-end">
+      <div class="navbar-item">
+        <div class="buttons">
+          {% if user %}
+            <span class="navbar-item">Olá, {{ user.name }}</span>
+            <form action="/logout" method="post" style="display: inline;">
+              <button class="button is-light" type="submit">Logout</button>
+            </form>
+          {% else %}
+            <a class="button is-primary" href="/signup">
+              <strong>Sign up</strong>
+            </a>
+            <a class="button is-light" href="/login">
+              Log in
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>

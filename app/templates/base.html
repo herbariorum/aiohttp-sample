@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Cepada{% endblock %}</title>
+    {% block extra_head %}{% endblock %}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+    <link rel="stylesheet" href="static/css/all.min.css">
+    <script src="https://code.jquery.com/jquery-4.0.0.slim.min.js"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            {% include 'navbar.html' %}
+        </nav>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="footer">
+        <div class="content has-text-centered">
+             <p>&copy; {{ current_year}} Cepada. Todos os direitos reservados.</p>
+        </div>
+       
+    </footer>
+    {% block extra_scripts %}{% endblock %}
+    <script>
+          // Check for click events on the navbar burger icon
+    $(document).ready(function() {
+
+        // Check for click events on the navbar burger icon
+        $(".navbar-burger").click(function() {
+
+            // Toggle the "is-active" class on both the "navbar-burger" and the "navbar-menu"
+            $(".navbar-burger").toggleClass("is-active");
+            $(".navbar-menu").toggleClass("is-active");
+        });
+        });
+    
+    </script>
+</body>
+</html>

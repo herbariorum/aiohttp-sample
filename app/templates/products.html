@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Produtos{% endblock %}
+
+{% block content %}
+<section class="section"> 
+    <div class="container"> 
+        <h1 class="title">Lista de Produtos</h1> 
+        <a class="button is-primary" href="/add-product">Adicionar Produto</a>
+        {% if message %}
+        <div id="flash-message" class="notification is-success" style="margin-top:10px">{{ message }}</div>
+        {% endif %}
+        <table class="table is-striped is-fullwidth"> 
+            <thead> 
+                <tr> 
+                    <th>ID</th> 
+                    <th>Nome</th> 
+                    <th>ASIN</th>
+                    <th>Preço</th> 
+                    <th>Ações</th>
+                </tr> 
+            </thead> 
+            <tbody> 
+                {% for p in produtos %} 
+                <tr> 
+                    <td>{{ p.id }}</td> 
+                    <td>{{ p.name }}</td> 
+                    <td>{{ p.asin }}</td> 
+                    <td>R$ {{ "%.2f"|format(p.price) }}</td> 
+                    <td>
+                        <a class="icon has-text-warning" href="/edit-product/{{ p.id }}">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <a class="icon has-text-danger" href="/del-product/{{ p.id }}">
+                            <i class="fas fa-trash"></i>
+                        </a>
+                        
+                    </td>
+                    </td>
+                </tr> 
+                {% endfor %} 
+            </tbody> 
+        </table> 
+    </div> 
+</section>
+
+<script>
+  (function(){
+    var el = document.getElementById('flash-message');
+    if (el) {
+      setTimeout(function(){ el.style.display = 'none'; }, 3000);
+    }
+  })();
+</script>
+
+{% endblock %}
+

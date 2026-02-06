@@ -1,0 +1,2 @@
+curl -X POST "http://localhost:8000" ` -H "Content-Type: application/json" ` -d '{\"id\": 1, \"name\": \"TV Samsung\", \"asin\": \"tv\", \"price\": 1000}'
+curl -X GET "http://localhost:8000" -H "accept: application/json" -H "Content-Type: application/json"

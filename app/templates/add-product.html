@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Adicionar Produto{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <h1 class="title">Adicionar Novo Produto</h1>
+        <form id="productForm" action="/add-product" class="box" method="post" novalidate>
+            <div class="field">
+                <label class="label">Nome</label>
+                <div class="control">
+                    <input class="input {{ 'is-danger' if errors.get('name') }}" value="{{ data.get('name', '') }}" type="text" id="name" name="name" placeholder="Nome do produto" required>
+                </div>
+                {% if errors.get('name') %}
+                <p class="help is-danger">{{ errors['name'] }}</p>
+                {% endif %}
+            </div>
+            <div class="field">
+                <label class="label">ASIN</label>
+                <div class="control">
+                    <input class="input {{ 'is-danger' if errors.get('asin') }}" value="{{ data.get('asin', '') }}" type="text" id="asin" name="asin" placeholder="ASIN" required>
+                </div>
+                {% if errors.get('asin') %}
+                    <p class="help is-danger">{{ errors['asin'] }}</p>
+                {% endif %}
+            </div>
+            <div class="field">
+                <label class="label">Preço</label>
+                <div class="control">
+                    <input class="input {{ 'is-danger' if errors.get('price') }}" value="{{ data.get('price', '') }}" type="number" id="price" name="price" placeholder="0.00" step="0.01" required>
+                </div>
+                {% if errors.get('price') %}
+                    <p class="help is-danger">{{ errors['price'] }}</p>
+                {% endif %}
+            </div>
+            <div class="field is-grouped">
+                <div class="control">
+                    <button class="button is-link" type="submit">Adicionar</button>
+                </div>
+                <div class="control">
+                    <a class="button is-light" href="/products">Cancelar</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

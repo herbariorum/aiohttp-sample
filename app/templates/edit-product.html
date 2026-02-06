@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Editar Produto{% endblock %}
+
+{% block content %}
+<section class="section">
+	<div class="container">
+		<h1 class="title">Editar Produto</h1>
+		<form action="/edit-product/{{ data.id }}" method="post">
+			<div class="field">
+				<label class="label">Nome</label>
+				<div class="control">
+					<input 
+                        class="input {{ 'is-danger' if errors.get('name') }}" 
+                        type="text" 
+                        name="name" 
+                        value="{{ data.get('name', '') }}" 
+                    >
+				</div>
+                {% if errors.get('name') %}
+                <p class="help is-danger">{{ errors['name'] }}</p>
+                {% endif %}
+			</div>
+
+			<div class="field">
+				<label class="label">ASIN</label>
+				<div class="control">
+					<input 
+                        class="input {{ 'is-danger' if errors.get('asin') }}" 
+                        type="text" 
+                        name="asin" 
+                        value="{{ data.get('asin', '') }}" 
+                    >
+				</div>
+                {% if errors.get('asin') %}
+                <p class="help is-danger">{{ errors['asin'] }}</p>
+                {% endif %}
+			</div>
+
+			<div class="field">
+				<label class="label">Preço</label>
+				<div class="control">
+					<input 
+                        class="input {{ 'is-danger' if errors.get('price') }}" 
+                        type="number" 
+                        step="0.01" 
+                        name="price" 
+                        value="{{ data.get('price', '') }}"
+                    >
+				</div>
+                {% if errors.get('price') %}
+                <p class="help is-danger">{{ errors['price'] }}</p>
+                {% endif %}
+			</div>
+
+			<div class="field is-grouped">
+				<div class="control">
+					<button class="button is-link" type="submit">Salvar</button>
+				</div>
+				<div class="control">
+					<a class="button is-light" href="/products">Cancelar</a>
+				</div>
+			</div>
+		</form>
+	</div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,5 @@
+aiohttp
+tortoise-orm
+aiohttp-jinja2
+aiohttp-security[session]
+bcrypt

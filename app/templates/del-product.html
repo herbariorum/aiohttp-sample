@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Remover Produto{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h1 class="title">Remover Produto</h1>
+    <div class="box">
+      <p class="subtitle">Tem certeza que deseja remover este produto?</p>
+      <p><strong>Nome:</strong> {{ product.name }}</p>
+      <p><strong>ASIN:</strong> {{ product.asin }}</p>
+      <p><strong>Preço:</strong> R$ {{ "%.2f"|format(product.price) }}</p>
+    </div>
+
+    <form action="/del-product/{{ product.id }}" method="post">
+      <div class="field is-grouped">
+        <div class="control">
+          <button class="button is-danger" type="submit">Sim, remover</button>
+        </div>
+        <div class="control">
+          <a class="button is-light" href="/products">Cancelar</a>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+{% endblock %}
